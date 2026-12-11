@@ -261,8 +261,8 @@ CK_RV ck_encdecrypt_oneshot(CK_SESSION_HANDLE session,
 	}
 	memcpy(ctrl->buffer, &session_handle, sizeof(session_handle));
 
-	/* Shm io1: input data buffer */
-	if (in) {
+	/* Shm io1: input data buffer if any */
+	if (in_len) {
 		in_shm = ckteec_register_shm(in, in_len, CKTEEC_SHM_IN);
 		if (!in_shm) {
 			rv = CKR_HOST_MEMORY;
